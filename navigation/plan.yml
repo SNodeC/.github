@@ -185,12 +185,9 @@ snode.c:
 mqttsuite:
   display: MQTTSuite
   source: mqttsuite
-  task_links:
-    suite: "**[Send a first message](#first-success)** · [Install](#install) · [Guides](docs/README.md#banner) · [Configure](#configuration) · [Architecture](#architecture) · [Contribute](#contributing)"
-    application: "**[Quickstart](docs/quickstart.md)** · [Install](#installation) · [User’s Guide](docs/user-guide.md) · [Operate](docs/operator-guide.md) · [Architecture](#architecture)"
   sections:
     docs: Documentation
-    docs/guides: Install and deploy
+    docs/guides: Guides
   media:
   - src: docs/readme/media/
     dst: docs/media/

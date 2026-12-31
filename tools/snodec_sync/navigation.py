@@ -139,15 +139,12 @@ def _header(config, page_path):
     buttons = _button(nav, 'up-' + slug(page['up_label']),
                       'Up to ' + config['menu_labels'].get(page['up_label'], page['up_label']),
                       _relative(page['up'], page_path) + '#banner')
-    compact = bool(config.get('task_links')) and page['up'] == 'README.md'
-    if not compact:
-        buttons += _identity(nav, display, _relative('README.md', page_path) + '#banner')
-    width = '340' if compact else '100%'
+    buttons += _identity(nav, display, _relative('README.md', page_path) + '#banner')
     return ('<!-- snodec:begin page-header -->\n<a id="banner"></a><a id="page-overview"></a>\n'
             f'<p><picture><source media="(max-width: 640px)" '
             f'srcset="{nav}/banner-{slug(page["label"])}-compact.svg">'
             f'<img src="{nav}/banner-{slug(page["label"])}.svg" '
-            f'alt="{escape(display + " — " + page["label"])}" width="{width}"></picture></p>\n'
+            f'alt="{escape(display + " — " + page["label"])}" width="100%"></picture></p>\n'
             '<p>' + buttons + '<br clear="all"></p>\n<!-- snodec:end page-header -->')
 
 
@@ -248,13 +245,6 @@ def _up_link(src, href, path, ancestors):
 def _menus(checkout, config, texts, outputs):
     declared = {p['new']: p for p in config['pages'] if not p.get('deleted')}
     for path, original in list(texts.items()):
-        links = config.get('task_links')
-        entry = declared.get(path, {})
-        application = entry.get('up') == 'README.md' and posixpath.dirname(path) not in config['sections']
-        if links and (path == 'README.md' or application):
-            row = links['suite' if path == 'README.md' else 'application']
-            original = re.sub(r'<!-- snodec:begin menu -->.*?<!-- snodec:end menu -->',
-                              '<!-- snodec:begin menu -->\n\n' + row + '\n\n<!-- snodec:end menu -->', original, flags=re.S)
         ancestors, parent = set(), path
         while parent in declared:
             parent = declared[parent]['up']
@@ -368,19 +358,6 @@ def page_headers(repo, check=False):
             text = re.sub(pattern, lambda _: block, text, flags=re.S)
         else:
             text = re.sub(r'^# ', lambda _: block + '\n\n# ', text, count=1, flags=re.M)
-        if config.get('task_links') and '<!-- snodec:begin header -->' in text:
-            header = ('<!-- snodec:begin header -->\n<a name="project-overview"></a>\n\n# ' +
-                      config['display'] + '\n<!-- snodec:end header -->')
-            text = re.sub(r'<!-- snodec:begin header -->.*?<!-- snodec:end header -->', header, text, flags=re.S)
-            text = re.sub(pattern + r'\s*', '', text, flags=re.S)
-            menu = re.search(r'<!-- snodec:begin menu -->.*?<!-- snodec:end menu -->', text, re.S)
-            if menu:
-                text = text.replace(menu[0] + '\n\n', '').replace(header, header + '\n\n' + menu[0])
-            badge = f'github/v/release/SNodeC/{name}?'
-            text = text.replace('[![Release]', '[![Latest GitHub release]')
-            text = text.replace(badge + 'style=flat', badge + 'label=latest%20release&style=flat')
-            footer = '<!-- snodec:begin footer -->'
-            text = text.replace(footer, block + '\n\n' + footer) if footer in text else text.rstrip() + '\n\n' + block + '\n'
         texts['README.md'] = text
     texts['README.md'] = '<a id="banner"></a>\n' + re.sub(r'<a id="banner"></a>\s*', '', texts['README.md'])
     outputs.update(texts)
