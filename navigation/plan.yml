@@ -558,6 +558,21 @@ mqttsuite:
     label: MQTTMCP
     up: README.md
     up_label: MQTTSuite
+  - old: mqttmcp/examples/greenhouse/README.md
+    new: mqttmcp/examples/greenhouse/README.md
+    kind: doc
+    title: AI-Driven MQTT Greenhouse
+    label: MQTTMCP
+    up: mqttmcp/README.md
+    up_label: MQTTMCP
+  - old: mqttmcp/examples/greenhouse/docs/greenhouse.md
+    new: mqttmcp/examples/greenhouse/docs/greenhouse.md
+    kind: doc
+    title: AI-Driven MQTT Greenhouse handbook
+    label: MQTTMCP
+    up: mqttmcp/examples/greenhouse/README.md
+    up_label: Greenhouse
+    excluded: true
   - old: mqttmcp/docs/README.md
     new: mqttmcp/docs/README.md
     kind: doc
